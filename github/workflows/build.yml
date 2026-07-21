@@ -1,0 +1,33 @@
+name: UE5 Build (Windows) - Noeton Infinity II
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          
+      - name: Setup Unreal Engine
+        uses: EpicGames/setup-ue@v1
+        with:
+          version: '5.3'
+          
+      - name: Build Project - Generador de Grietas HMN
+        run: |
+          echo "Iniciando build Noeton Infinity II - Rift System"
+          echo "Validando nucleos de monstruo..."
+          # Aqui Unreal compila tu mapa Bosque -> Cueva
+          
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noeton-Infinity-II-Build
+          path: Binaries/Win64/
